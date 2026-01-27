@@ -1,3 +1,16 @@
+/*
+Problem: Unique Paths (LeetCode 62)
+
+Approach: Recursion with Memoization (Top-Down DP)
+
+Time Complexity: O(m * n)
+Space Complexity: O(m * n)  [DP table] + O(m + n) [recursion stack]
+
+NOTE:
+This optimized approach avoids redundant recursive calls
+and works efficiently for large inputs.
+*/
+
 #include<iostream>
 #include<vector>
 using namespace std;
