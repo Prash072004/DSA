@@ -16,13 +16,13 @@ private:
             int steps = solver(nums, i, k, dp) + solver(nums, k + 1, j, dp) + (nums[i-1] * nums[k] * nums[j]);
             minSteps = min(minSteps, steps);
         }
-        return minSteps;
+        return dp[i][j] = minSteps;
     }
 public:
     int matrixChainMultiplication(vector<int> &nums) {
         int n = nums.size();
         vector<vector<int>> dp(n, vector<int>(n, -1));
-        return solver(nums, 0, n-1, dp);
+        return solver(nums, 1, n-1, dp);
     }
 };
 
