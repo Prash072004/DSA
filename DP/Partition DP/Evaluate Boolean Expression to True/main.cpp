@@ -3,6 +3,8 @@
 using namespace std;
 using ll = long long;
 
+const int MOD = 1e9 + 7; // 1000000007
+
 class Solution {
 private:
     ll solver(string &exp, int i, int j, int isTrue) {
@@ -32,9 +34,9 @@ private:
                 //    F     T      F
                 //    F     F      F
                 if(isTrue)
-                    ways += leftTrue * rightTrue;
+                    ways = (ways + (leftTrue * rightTrue) % MOD) % MOD;
                 else
-                    ways += leftTrue * rightFalse + leftFalse * rightTrue + leftFalse * rightFalse;
+                    ways = (ways + (leftTrue * rightFalse) % MOD) % MOD + (leftFalse * rightTrue) % MOD + (leftFalse * rightFalse) % MOD;
             }
             else if(exp[idx] == '|') {
                 // OR (|)
@@ -45,9 +47,9 @@ private:
                 //    F     T      T
                 //    F     F      F
                 if(isTrue)
-                    ways += leftTrue * rightTrue + leftTrue * rightFalse + leftFalse * rightTrue;
+                    ways = (ways + (leftTrue * rightTrue) % MOD) % MOD + (leftTrue * rightFalse) % MOD + (leftFalse * rightTrue) % MOD;
                 else
-                    ways += leftFalse * rightFalse;
+                    ways = (ways + (leftFalse * rightFalse) % MOD) % MOD;
             }
             else {
                 // XOR (^)
@@ -58,9 +60,9 @@ private:
                 //    F     T      T
                 //    F     F      F
                 if(isTrue)
-                    ways += leftTrue * rightFalse + leftFalse * rightTrue;
+                    ways = (ways + (leftTrue * rightFalse) % MOD) % MOD + (leftFalse * rightTrue) % MOD;
                 else
-                    ways += leftTrue * rightTrue + leftFalse * rightFalse;
+                    ways = (ways + (leftTrue * rightTrue) % MOD) % MOD + (leftFalse * rightFalse) % MOD;
             }
 
         }
