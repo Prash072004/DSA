@@ -25,7 +25,7 @@ public:
     int maxCoins(vector<int>& nums) {
         int n = nums.size();
         nums.push_back(1); nums.insert(nums.begin(), 1);
-        vector<vector<int>> dp(n + 1, vector<int>(n + 1, -1));
+        vector<vector<int>> dp(n + 1, vector<int>(n + 1, 0));
         return solver(nums, 1, n, dp);
     }
 };
