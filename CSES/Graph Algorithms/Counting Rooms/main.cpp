@@ -1,27 +1,51 @@
-#include<iostream>
-#include<vector>
-#include<algorithm>
-
+#include <bits/stdc++.h>
 using namespace std;
 
+int dirs[4][2] = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+
+void dfs(int r, int c, vector<string>& building, vector<vector<bool>>& visited) {
+    visited[r][c] = true;
+    int n = building.size();
+    int m = building[0].length();
+    for(auto dir : dirs) {
+        int nr = r + dir[0];
+        int nc = c + dir[1];
+        if(nr < 0 || nr >= n || nc < 0 || nc >= m) continue;
+        if(building[nr][nc] == '.' && !visited[nr][nc]) {
+            dfs(nr, nc, building, visited);
+        }
+    }
+}
+
+int countingRooms(vector<string>& building) {
+    int n = building.size();
+    int m = building[0].length();
+    vector<vector<bool>> visited(n, vector<bool>(m, false));
+    int count = 0;
+    for(int r = 0; r < n; r++) {
+        for(int c = 0; c < m; c++) {
+            if(building[r][c] == '.' && !visited[r][c]){
+                count++;
+                dfs(r, c, building, visited);
+            }
+        }
+    }
+    return count;
+}
+
 int main() {
-    int n, m; // 1 <= n, m <= 1000
-    cin>>n>>m;
-    vector<vector<int>> buildingMap(n, vector<int>(m));
-    for(int i = 0; i < n; i++) {
-        for(int j = 0; j < m; j++) {
-            char c;
-            cin>>c;
-            if(c == '.') buildingMap[i][j] = 0;
-            else buildingMap[i][j] = 1;
-        }
+    int n, m;
+    cin >> n >> m;
+
+    vector<string> building;
+    for(int r = 0; r < n; r++) {
+        string s;
+        cin >> s;
+        building.push_back(s);
     }
-    // buildingMap represents Adjcency Matrix of the graph, where 0 represents floor and 1 represents a wall
-    for(int i = 0; i < n; i++) {
-        for(int j = 0; j < m; j++) {
-            if(buildingMap[i][j] == 0) [
-                
-            ]
-        }
-    }
+    // . : floor, # : wall
+
+    int result = countingRooms(building);
+    cout << result <<"\n";
+    return 0;
 }
