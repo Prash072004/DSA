@@ -1,24 +1,31 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int solve(int idx, int a, int b, int c, vector<int>& dp) {
-    if(idx < 0) return INT_MIN;
-    if(idx == 0) return 0;
-    if(dp[idx] != -1) return dp[idx];
-    int cutA = solve(idx - a, a, b, c, dp);
-    int cutB = solve(idx - b, a, b, c, dp);
-    int cutC = solve(idx - c, a, b, c, dp);
-    return dp[idx] = 1 + max(cutA, max(cutB, cutC));
+int solve(int num, vector<int>& dp) {
+    if(num == 0) return 0;
+    if(dp[num] != -1) return dp[num];
+    int temp = num;
+    vector<int> digits;
+    while(temp > 0) {
+        if(temp % 10 != 0)
+            digits.push_back(temp % 10);
+        temp /= 10;
+    }
+    int ways = INT_MAX;
+    for(int& d : digits) {
+        ways = min(ways, 1 + solve(num - d, dp));
+    }
+    return dp[num] = ways;
 }
 
-int CutRibbon(int n, int a, int b, int c) {
+int RemovingDigits(int n) {
     vector<int> dp(n + 1, -1);
-    return solve(n, a, b, c, dp);
+    return solve(n, dp);
 }
 int main() {
     int n, a, b, c;
     cin >> n >> a >> b >>c;
 
-    int result = CutRibbon(n, a, b, c);
+    int result = RemovingDigits(n);
     cout << result << "\n";
 }
