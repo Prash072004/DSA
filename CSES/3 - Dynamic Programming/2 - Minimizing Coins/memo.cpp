@@ -3,8 +3,8 @@ using namespace std;
 const int INF = 1000000000;
 
 int solve(int idx, int currAmount, int n, vector<int>& coins, vector<vector<int>>& memo) {
-    if(currAmount < 0) return INF; // Invalid
     if(currAmount == 0) return 0; // Valid
+    if(currAmount < 0) return INF; // Invalid
     if(idx == n) return INF; // Invalid
     if(memo[idx][currAmount] != -1) return memo[idx][currAmount];
 
